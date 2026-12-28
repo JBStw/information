@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<head>
+    <title>test</title>
+    <meta charset="UTF-8">
+</head>
+<style>
+    #restart_btn {
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        background: #2563eb;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    #restart_btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px); /* 滑過時微微浮起 */
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    #restart_btn:active {
+        transform: translateY(0); /* 按下時壓回去 */
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    #restart_btn:focus-visible {
+        outline: 3px solid #93c5fd; /* 用鍵盤操作時看得到焦點 */
+        outline-offset: 2px;
+    }
+</style>
+<body>
+    <h3 id="state">請耐心等待，正在載入資料</h3>
+    <button id="restart_btn">等待太久?重新整理</button>
+    <script src="api.js"></script>
+    <script>
+        const result = document.getElementById("state");
+        const restart_btn = document.getElementById("restart_btn");
+
+        async function checkHealth() {
+            try {
+                const res = await fetch(`${API_URL}/api/health`);
+                const data = await res.json();
+
+                if (res.ok) {
+                    result.textContent = "後端與資料庫正常";
+                } else {
+                    result.textContent = `錯誤 ${res.status}：${data.error}`;
+                    restart_btn.textContent = "重新整理";
+                }
+            } catch (err) {
+                result.textContent = "無法連到後端，請確認伺服器有啟動";
+                restart_btn.textContent = "重新整理";
+                console.error(err);
+            }
+        }
+
+        checkHealth();
+
+        restart_btn.addEventListener('click', async() => {
+            window.location.reload();
+        })
+
+    </script>
+</body>
+</html>

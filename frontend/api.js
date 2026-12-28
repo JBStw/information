@@ -1,0 +1,1 @@
+const API_URL = "https://information-13km.onrender.com";
