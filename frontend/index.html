@@ -44,8 +44,9 @@
         <h3 id="state"></h3>
         <button id="restart_btn"></button>
     </div>
+    
+    <script src="./language/lan_check_data.js"></script>
     <script src="api.js"></script>
-    <script src="./language/check_data.js"></script>
     <script>
         const result = document.getElementById("state");
         const restart_btn = document.getElementById("restart_btn");
@@ -60,7 +61,7 @@
 
                 if (res.ok) {
                     result.textContent = language["respondOK"][your_lan];
-                    //window.location.replace("information.html");
+                    window.location.replace("information.html");
                 } else {
                     result.textContent = language["connect_but_wrong"][your_lan] + res.status + ": " + data.error;
                     restart_btn.textContent = language["refresh"][your_lan];
