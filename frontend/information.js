@@ -8,13 +8,13 @@ let phone_bar = document.getElementById("phone");
 let email_bar = document.getElementById("email");
 
 function refresh() {
-    about_me_btn.textContent = language["about_me"][your_lan];
-    experience_btn.textContent = language["experience"][your_lan];
-    service_btn.textContent = language["service"][your_lan];
-    link_btn.textContent = language["link"][your_lan];
-    start_conversation_btn.textContent = language["start_conversation"][your_lan];
-    phone_bar.textContent = language["phone"][your_lan] + "";
-    email_bar.textContent = language["email"][your_lan] + "";
+    about_me_btn.textContent = language[your_lan]["about_me"];
+    experience_btn.textContent = language[your_lan]["experience"];
+    service_btn.textContent = language[your_lan]["service"];
+    link_btn.textContent = language[your_lan]["link"];
+    start_conversation_btn.textContent = language[your_lan]["start_conversation"];
+    phone_bar.textContent = language[your_lan]["phone"] + "";
+    email_bar.textContent = language[your_lan]["email"] + "";
 }
 
 refresh();
